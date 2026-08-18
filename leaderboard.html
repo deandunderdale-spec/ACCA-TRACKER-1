@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Four-Fold — League Table</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <svg class="crest" viewBox="0 0 52 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M26 1 L50 9 V29 C50 44 40 53 26 57 C12 53 2 44 2 29 V9 Z" fill="#1F5C42" stroke="#E3A23C" stroke-width="2"/>
+      <text x="26" y="35" text-anchor="middle" font-family="Anton" font-size="20" fill="#F2ECDD">4F</text>
+    </svg>
+    <div>
+      <p class="masthead__title">THE FOUR-FOLD</p>
+      <p class="masthead__subtitle">Andy &middot; Liam &middot; Ash &middot; Dean — the weekly acca, tracked</p>
+    </div>
+  </div>
+  <nav class="nav wrap" aria-label="Primary">
+    <a class="nav__link" href="index.html">Matchday Hub</a>
+    <a class="nav__link" href="leaderboard.html" aria-current="page">League Table</a>
+    <a class="nav__link" href="history.html">Results &amp; Fixtures</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <p class="section__eyebrow">Standings</p>
+    <h1 class="section__title">League Table</h1>
+    <p class="section__note">Selections made, win rate and odds for every player — ranked the way a proper table should be, on results.</p>
+    <div class="table-card">
+      <div class="table-scroll">
+        <table id="league-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section grid-2">
+    <div class="chart-card">
+      <h3>Win rate by player</h3>
+      <canvas id="chart-winpct" role="img" aria-label="Bar chart comparing win percentage between players"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Average odds — winning vs losing selections</h3>
+      <canvas id="chart-odds" role="img" aria-label="Bar chart comparing average odds of winning and losing selections between players"></canvas>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section__eyebrow">Form</p>
+    <h2 class="section__title">Current streaks</h2>
+    <div class="pill-row" id="streaks"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Every number on this page is calculated from <code>js/data.js</code> — update that file each week and the whole site follows.
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/leaderboard.js"></script>
+</body>
+</html>

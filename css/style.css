@@ -1,0 +1,486 @@
+/* =========================================================================
+   THE FOUR-FOLD — style.css
+   Visual identity: an old-school matchday programme / paper betting coupon.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Colour: matchday programme palette */
+  --pitch-dark: #14332A;
+  --pitch: #1F5C42;
+  --pitch-bright: #3FA06B;
+  --paper: #F2ECDD;
+  --paper-raised: #FFFDF6;
+  --paper-line: #D9CFAF;
+  --ink: #1B1B16;
+  --claret: #7A2331;
+  --amber: #E3A23C;
+
+  --font-display: 'Anton', sans-serif;
+  --font-body: 'Archivo', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --radius: 3px;
+  --container: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  background-image:
+    linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 2.6rem;
+  background-position: 0 5.4rem;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---- Masthead ---------------------------------------------------------- */
+
+.masthead {
+  background: var(--pitch-dark);
+  color: var(--paper);
+  border-bottom: 6px solid var(--amber);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 44px);
+}
+
+.masthead__inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 0 1rem;
+}
+
+.crest {
+  width: 52px;
+  height: 58px;
+  flex-shrink: 0;
+}
+
+.masthead__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  margin: 0;
+  color: var(--paper);
+}
+
+.masthead__subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pitch-bright);
+  margin: 0.25rem 0 0;
+}
+
+/* Scoreboard-strip navigation */
+.nav {
+  display: flex;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.nav__link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--paper);
+  opacity: 0.65;
+  padding: 0.85rem 1.1rem;
+  border-right: 1px solid rgba(255,255,255,0.12);
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.nav__link:hover { opacity: 1; background: rgba(255,255,255,0.06); }
+
+.nav__link[aria-current="page"] {
+  opacity: 1;
+  background: var(--pitch);
+  box-shadow: inset 0 -3px 0 var(--amber);
+}
+
+/* ---- Layout sections ---------------------------------------------------- */
+
+main { padding: 2.4rem 0 4rem; }
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.section__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--claret);
+  margin: 0 0 0.35rem;
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  letter-spacing: 0.01em;
+  margin: 0 0 1rem;
+}
+
+.section__note {
+  font-size: 0.92rem;
+  color: #4b4a3e;
+  max-width: 62ch;
+  margin: -0.4rem 0 1.4rem;
+}
+
+/* ---- Betting coupon (signature element) --------------------------------- */
+
+.coupon {
+  position: relative;
+  background: var(--paper-raised);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 1.6rem 1.6rem 1.8rem;
+  box-shadow: 0 10px 26px rgba(20, 51, 42, 0.12);
+  overflow: hidden;
+}
+
+.coupon::before,
+.coupon::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: var(--paper);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: inset 0 0 0 1px var(--paper-line);
+}
+.coupon::before { left: -13px; }
+.coupon::after { right: -13px; }
+
+.coupon__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px dashed var(--paper-line);
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.coupon__heading {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pitch);
+}
+
+.coupon__week {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.coupon__legs {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.coupon__leg {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.leg-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pitch-dark);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.coupon__leg-name { font-weight: 600; }
+
+.coupon__leg-odds {
+  font-family: var(--font-mono);
+  color: #4b4a3e;
+}
+
+.result-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.result-pill--w { background: rgba(63, 160, 107, 0.18); color: var(--pitch); }
+.result-pill--l { background: rgba(122, 35, 49, 0.14); color: var(--claret); }
+.result-pill--pending { background: rgba(27,27,22,0.08); color: #6b6a5c; }
+
+.coupon__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.coupon__combined {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #4b4a3e;
+}
+.coupon__combined strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ink);
+  display: block;
+}
+
+.stamp {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  border: 4px solid currentColor;
+  border-radius: 8px;
+  padding: 0.15rem 0.8rem;
+  transform: rotate(-6deg);
+}
+.stamp--w { color: var(--pitch); }
+.stamp--l { color: var(--claret); }
+.stamp--pending { color: #8a8874; border-style: dashed; font-size: 1.05rem; }
+
+/* ---- Scoreboard stat strip ---------------------------------------------- */
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  background: var(--paper-line);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.scoreboard__cell {
+  background: var(--paper-raised);
+  padding: 1.1rem 1.2rem;
+}
+
+.scoreboard__value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--pitch-dark);
+}
+
+.scoreboard__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b6a5c;
+  margin-top: 0.2rem;
+}
+
+/* ---- Tables (league table style) ----------------------------------------- */
+
+.table-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.table-scroll { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+  font-size: 0.9rem;
+}
+
+thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--pitch-dark);
+  padding: 0.7rem 0.9rem;
+  position: sticky;
+  top: 0;
+}
+
+tbody td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--paper-line);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+tbody td.name-cell {
+  font-family: var(--font-body);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+tbody tr:nth-child(even) { background: rgba(31, 92, 66, 0.045); }
+tbody tr.is-upcoming { color: #9c9a89; }
+tbody tr.is-upcoming td { font-style: italic; }
+
+td.pos-cell {
+  font-family: var(--font-display);
+  color: var(--claret);
+}
+
+.mini-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--pitch);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---- Cards / grid -------------------------------------------------------- */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .masthead__inner { padding: 1.1rem 0 0.8rem; }
+  .coupon__leg { grid-template-columns: auto 1fr auto; }
+  .coupon__leg .result-pill { grid-column: 1 / -1; justify-self: start; margin-left: 2.35rem; }
+}
+
+.chart-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+}
+
+.chart-card h3 {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 1rem;
+  color: var(--pitch-dark);
+}
+
+.chart-card canvas { max-height: 260px; }
+
+/* ---- Empty state (Acca Insurance) ---------------------------------------- */
+
+.empty-state {
+  border: 1px dashed var(--paper-line);
+  border-radius: var(--radius);
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  background: repeating-linear-gradient(45deg, rgba(31,92,66,0.03) 0 10px, transparent 10px 20px);
+}
+
+.empty-state__title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 0 0 0.4rem;
+}
+
+.empty-state__body {
+  max-width: 46ch;
+  margin: 0 auto;
+  color: #5a5949;
+  font-size: 0.92rem;
+}
+
+/* ---- Footer --------------------------------------------------------------- */
+
+footer {
+  border-top: 1px solid var(--paper-line);
+  padding: 1.6rem 0 2.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #6b6a5c;
+}
+
+footer code {
+  background: rgba(31,92,66,0.09);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+
+/* ---- Small utility -------------------------------------------------------- */
+
+.pill-row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.wk-pill {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.wk-pill--w { background: var(--pitch); color: var(--paper); }
+.wk-pill--l { background: var(--claret); color: var(--paper); }
+.wk-pill--pending { background: transparent; border: 1px dashed var(--paper-line); color: #9c9a89; }

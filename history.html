@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Four-Fold — Results &amp; Fixtures</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <svg class="crest" viewBox="0 0 52 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M26 1 L50 9 V29 C50 44 40 53 26 57 C12 53 2 44 2 29 V9 Z" fill="#1F5C42" stroke="#E3A23C" stroke-width="2"/>
+      <text x="26" y="35" text-anchor="middle" font-family="Anton" font-size="20" fill="#F2ECDD">4F</text>
+    </svg>
+    <div>
+      <p class="masthead__title">THE FOUR-FOLD</p>
+      <p class="masthead__subtitle">Andy &middot; Liam &middot; Ash &middot; Dean — the weekly acca, tracked</p>
+    </div>
+  </div>
+  <nav class="nav wrap" aria-label="Primary">
+    <a class="nav__link" href="index.html">Matchday Hub</a>
+    <a class="nav__link" href="leaderboard.html">League Table</a>
+    <a class="nav__link" href="history.html" aria-current="page">Results &amp; Fixtures</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <p class="section__eyebrow">Trend</p>
+    <h1 class="section__title">The bank, week by week</h1>
+    <div class="chart-card">
+      <h3>Cumulative winnings</h3>
+      <canvas id="chart-bank" role="img" aria-label="Line chart showing cumulative team winnings over the season"></canvas>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section__eyebrow">Every Coupon</p>
+    <h2 class="section__title">Full season, week 1–57</h2>
+    <p class="section__note">Played weeks first, upcoming fixtures shown in grey below.</p>
+    <div class="table-card">
+      <div class="table-scroll" style="max-height: 520px; overflow-y: auto;">
+        <table id="history-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section__eyebrow">Backup Coupon</p>
+    <h2 class="section__title">Acca Insurance</h2>
+    <p class="section__note">A second, separate accumulator kept as cover — if it's ever used, partial cashback rules can apply when only one leg lets the coupon down. Nothing's been logged here yet.</p>
+    <div id="insurance-section"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Every number on this page is calculated from <code>js/data.js</code> — update that file each week and the whole site follows.
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>

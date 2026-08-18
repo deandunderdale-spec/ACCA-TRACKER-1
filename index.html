@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Four-Fold — Matchday Hub</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <svg class="crest" viewBox="0 0 52 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M26 1 L50 9 V29 C50 44 40 53 26 57 C12 53 2 44 2 29 V9 Z" fill="#1F5C42" stroke="#E3A23C" stroke-width="2"/>
+      <text x="26" y="35" text-anchor="middle" font-family="Anton" font-size="20" fill="#F2ECDD">4F</text>
+    </svg>
+    <div>
+      <p class="masthead__title">THE FOUR-FOLD</p>
+      <p class="masthead__subtitle">Andy &middot; Liam &middot; Ash &middot; Dean — the weekly acca, tracked</p>
+    </div>
+  </div>
+  <nav class="nav wrap" aria-label="Primary">
+    <a class="nav__link" href="index.html" aria-current="page">Matchday Hub</a>
+    <a class="nav__link" href="leaderboard.html">League Table</a>
+    <a class="nav__link" href="history.html">Results &amp; Fixtures</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <p class="section__eyebrow" id="coupon-eyebrow">Latest Coupon</p>
+    <h1 class="section__title" id="coupon-title">This week's four-fold</h1>
+    <div class="coupon" id="coupon"></div>
+  </section>
+
+  <section class="section">
+    <p class="section__eyebrow">The Season So Far</p>
+    <h2 class="section__title">Scoreboard</h2>
+    <div class="scoreboard" id="scoreboard"></div>
+  </section>
+
+  <section class="section grid-2">
+    <div>
+      <p class="section__eyebrow">Snapshot</p>
+      <h2 class="section__title">Top of the table</h2>
+      <p class="section__note">Ranked by win rate, then by average odds. Full breakdown on the League Table page.</p>
+      <div class="table-card">
+        <div class="table-scroll">
+          <table id="mini-league"></table>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="section__eyebrow">Up Next</p>
+      <h2 class="section__title">On the coupon</h2>
+      <div class="empty-state" id="upcoming-card">
+        <p class="empty-state__title">No fixture logged yet</p>
+        <p class="empty-state__body">Add next week's four selections to <code>js/data.js</code> and they'll appear here.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Every number on this page is calculated from <code>js/data.js</code> — update that file each week and the whole site follows.
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
